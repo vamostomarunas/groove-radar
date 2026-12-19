@@ -17,7 +17,7 @@ for a, b in [
 
 # ---- perfil propio de cada usuario (playlist): solo en la web, el panel de David no cambia ----
 import re
-s, n = re.subn(r"const DIG_DATE='([0-9-]+)';", r"const GU=window.GR_USER_DATA||null;const DIG_DATE=GU?GU.date:'\1';", s); assert n == 1
+s, n = re.subn(r"const DIG_DATE='([0-9-]+)';", r"const GU=window.GR_USER_DATA||null;const BPT=t=>t.bpm||!GU?' · '+(t.bpm??'—')+' BPM':(t.g?' · '+esc(t.g):'');const DIG_DATE=GU?GU.date:'\1';", s); assert n == 1
 U = [
   ("const LIBRAW=", "const LIBRAW=GU?GU.lib:"),
   ("const DISCRAW=", "const DISCRAW=GU?GU.disc:"),
@@ -43,6 +43,11 @@ U = [
    "GU?'Artistas parecidos a los tuyos que todavía tienen poco público.':'Temas que encajan con tu biblioteca pero no están en los charts ni en sesiones famosas, la mayoría de sellos pequeños.'"),
   ("'Tus Me gusta de Spotify y las novedades de Wh0, Defected y Toolroom. Pulsa ◎ en un tema para buscar parecidos.'",
    "GU?'Los temas de tu playlist «'+esc(GU.name)+'». Pulsa ◎ en un tema para buscar parecidos.':'Tus Me gusta de Spotify y las novedades de Wh0, Defected y Toolroom. Pulsa ◎ en un tema para buscar parecidos.'"),
+  ("${esc(first(t.a))} · ${t.bpm??'—'} BPM${t.k?' · '+t.k:''}", "${esc(first(t.a))}${BPT(t)}${t.k?' · '+t.k:''}"),
+  ("${esc(first(t.a))} · ${t.bpm??'—'} BPM${t.lib?' · tuyo':''}", "${esc(first(t.a))}${BPT(t)}${t.lib?' · tuyo':''}"),
+  ("${esc(first(x.a))} · ${x.bpm??'—'} BPM · ${x.k||''}", "${esc(first(x.a))}${GU?BPT(x)+(x.k?' · '+x.k:''):' · '+(x.bpm??'—')+' BPM · '+(x.k||'')}"),
+  ("<span>${t.bpm??'—'} BPM</span>", "${t.bpm||!GU?`<span>${t.bpm??'—'} BPM</span>`:''}"),
+  ("<h2>Novedades de tus artistas y sellos</h2><p>últimas 6 semanas</p>", "<h2>${GU?'Novedades de tus artistas y parecidos':'Novedades de tus artistas y sellos'}</h2><p>${GU?'últimos 4 meses':'últimas 6 semanas'}</p>"),
 ]
 for a, b in U:
     assert s.count(a) == 1, a; s = s.replace(a, b)

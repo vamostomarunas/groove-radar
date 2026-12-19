@@ -194,7 +194,7 @@ async function build(url: string) {
     if (!d?.tracks?.data) continue;
     const genres: string[] = (d.genres?.data || []).map((g: any) => g.name).filter((g: string) => !NOGEN.test(g));
     if ((d.genres?.data || []).length && !genres.length) continue;
-    if (/grand theft auto|original score|soundtrack|banda sonora/i.test(d.title + " " + (d.artist?.name || ""))) continue;
+    if (/grand theft auto|\bgta ?(v|vi|6)\b|original score|soundtrack|banda sonora/i.test(d.title + " " + (d.artist?.name || ""))) continue;
     const gFit = Math.max(0, ...genres.map((g) => (genreN.get(g) || 0) / gMax));
     const tr = [...d.tracks.data].sort((a: any, b: any) => (b.rank || 0) - (a.rank || 0)).slice(0, d.record_type === "album" ? 2 : 3);
     for (const t of tr) {
@@ -202,7 +202,7 @@ async function build(url: string) {
       const mix = (t.title_version || "").replace(/^\(|\)$/g, "");
       const k = norm(title) + "|" + norm(t.artist?.name || "");
       if (have.has(k) || seenT.has(k)) continue;
-      if (/radio edit|short edit/i.test(mix)) continue;
+      if (/radio edit|short edit/i.test(mix) || /\(from [^)]*(gta|grand theft auto|soundtrack|motion picture)/i.test(t.title || "")) continue;
       seenT.add(k);
       const age = ageD(d.release_date);
       const aff = x.own ? 0.75 + 0.25 * x.artist.w : x.artist.w;

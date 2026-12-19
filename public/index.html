@@ -204,6 +204,20 @@ dialog::backdrop{background:rgba(5,4,8,.75)}
  .sheet h2{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#splash{position:fixed;inset:0;z-index:100;background:#16141c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.spw{position:relative;width:min(220px,52vw);aspect-ratio:1}
+.spg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orb{transform-box:view-box;transform-origin:213.3px 196.95px;animation:spin 1.6s linear infinite}
+.sweep{position:absolute;left:50%;top:50%;width:84%;height:84%;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 31deg,rgba(232,37,111,0) 0deg,rgba(232,37,111,0) 250deg,rgba(232,37,111,.45) 360deg);animation:spin 1.6s linear infinite;-webkit-mask:radial-gradient(circle,#000 0 64%,transparent 65%);mask:radial-gradient(circle,#000 0 64%,transparent 65%)}
+.sweep{width:84%;height:84%}
+.rg{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(243,241,246,.10);transform:translate(-50%,-50%)}
+.r1{width:54%;height:54%}.r2{width:84%;height:84%;animation:ping 1.6s ease-out infinite}
+.spwm{height:34px;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sweep{animation-name:spin2}@keyframes spin2{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ping{0%{opacity:.9;width:46%;height:46%;border-color:rgba(232,37,111,.55)}100%{opacity:0;width:96%;height:96%}}
+@media(prefers-reduced-motion:reduce){.orb,.sweep,.r2{animation:none}}
 </style>
 <link rel="icon" href="logo.png?v=4"><link rel="apple-touch-icon" href="icon.png?v=4"><meta name="apple-mobile-web-app-title" content="Groove Radar"><meta name="theme-color" content="#16141c">
 <script src="supabase.js"></script>
@@ -211,6 +225,11 @@ dialog::backdrop{background:rgba(5,4,8,.75)}
 <script src="gr-auth.js"></script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spw"><div class="sweep"></div><div class="rg r1"></div><div class="rg r2"></div>
+<svg viewBox="93.3 76.95 240 240" class="spg"><path fill="#f3f1f6" d="M213.3,252.4c-7.7,0-14.8-1.4-21.5-4.3-6.7-2.9-12.6-6.9-17.5-11.9-5-5.1-8.9-10.9-11.8-17.6-2.9-6.7-4.3-13.9-4.3-21.5s1.4-14.8,4.3-21.5c2.9-6.7,6.8-12.6,11.8-17.5,5-5,10.8-8.9,17.5-11.8,6.7-2.9,13.9-4.3,21.5-4.3s14.8,1.4,21.5,4.3c6.7,2.9,12.6,6.8,17.6,11.8,5.1,5,9,10.8,11.9,17.5,2.9,6.7,4.3,13.9,4.3,21.5s-1.4,14.8-4.3,21.5c-2.9,6.7-6.9,12.6-11.9,17.6s-10.9,9-17.6,11.9c-6.7,2.9-13.9,4.3-21.5,4.3ZM242.7,247.2h26v13.9c0,7.6-1.4,14.8-4.3,21.5-2.9,6.7-6.9,12.6-11.9,17.6-5.1,5.1-10.9,9-17.6,11.9-6.7,2.9-13.9,4.3-21.5,4.3s-14.8-1.4-21.5-4.3c-6.7-2.9-12.6-6.9-17.5-11.9-5-5.1-8.9-10.9-11.8-17.6-2.9-6.7-4.3-13.9-4.3-21.5h25.8c0,4,.8,7.9,2.3,11.5,1.5,3.6,3.6,6.7,6.3,9.4,2.7,2.7,5.8,4.8,9.4,6.3,3.6,1.5,7.4,2.3,11.5,2.3s7.9-.8,11.5-2.3c3.6-1.5,6.7-3.6,9.4-6.3,2.7-2.7,4.8-5.8,6.3-9.4,1.5-3.6,2.3-7.4,2.3-11.5v-13.9ZM213.3,167.5c-4,0-7.9.8-11.5,2.3-3.6,1.5-6.7,3.6-9.4,6.3-2.7,2.7-4.8,5.8-6.3,9.4-1.5,3.6-2.3,7.4-2.3,11.5s.8,7.9,2.3,11.5c1.5,3.6,3.6,6.8,6.3,9.5,2.7,2.7,5.8,4.9,9.4,6.4,3.6,1.5,7.4,2.3,11.5,2.3s7.9-.8,11.5-2.3c3.6-1.5,6.7-3.6,9.4-6.4,2.7-2.7,4.8-5.9,6.3-9.5,1.5-3.6,2.3-7.4,2.3-11.5s-.8-7.9-2.3-11.5c-1.5-3.6-3.6-6.7-6.3-9.4-2.7-2.7-5.8-4.8-9.4-6.3-3.6-1.5-7.4-2.3-11.5-2.3Z"/><g class="orb"><circle cx="252.7" cy="131.6" r="13.4" fill="#f3f1f6"/></g></svg></div>
+<img src="wm.svg?v=4" alt="" class="spwm"></div>
+<script>(function(){var t0=Date.now(),s=document.getElementById('splash');function hide(){var w=Math.max(0,1400-(Date.now()-t0));setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},500)},w)}if(document.readyState==='complete')hide();else addEventListener('load',hide);setTimeout(function(){s&&s.isConnected&&s.classList.add('out')},4500)})();</script>
+
 <div class="app">
 <nav class="rail" aria-label="Secciones">
   <div class="logo" role="img" aria-label="Groove Radar"></div>
